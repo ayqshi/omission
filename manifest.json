@@ -1,0 +1,296 @@
+{
+  "schema": "omission-onnx-manifest/1",
+  "maxModelBytes": 26214400,
+  "autoDiscover": {
+    "pattern": "models/{purpose}/{purpose}-{n}.onnx",
+    "maxN": 8
+  },
+  "purposes": {
+    "smalltalk": {
+      "role": "conversation",
+      "type": "generator",
+      "description": "Conversational fallback + small talk replies (causal LM or response retrieval)",
+      "enabled": true,
+      "models": [
+        {
+          "id": "smalltalk-1",
+          "file": "models/smalltalk/smalltalk-1.onnx"
+        },
+        {
+          "id": "smalltalk-2",
+          "file": "models/smalltalk/smalltalk-2.onnx"
+        },
+        {
+          "id": "smalltalk-3",
+          "file": "models/smalltalk/smalltalk-3.onnx"
+        }
+      ]
+    },
+    "intent": {
+      "role": "router",
+      "type": "classifier",
+      "description": "Routes a message: smalltalk, research, list, image, code_edit, directive, math, ...",
+      "enabled": true,
+      "models": [
+        {
+          "id": "intent-1",
+          "file": "models/intent/intent-1.onnx"
+        },
+        {
+          "id": "intent-2",
+          "file": "models/intent/intent-2.onnx"
+        }
+      ]
+    },
+    "directives": {
+      "role": "router",
+      "type": "classifier",
+      "description": "Detects standing rules and output-format instructions (one word, yes/no, dry, repeat...)",
+      "enabled": true,
+      "models": [
+        {
+          "id": "directives-1",
+          "file": "models/directives/directives-1.onnx"
+        }
+      ]
+    },
+    "tone": {
+      "role": "router",
+      "type": "classifier",
+      "description": "Tone/sentiment so replies can be warm, brief or serious",
+      "enabled": true,
+      "models": [
+        {
+          "id": "tone-1",
+          "file": "models/tone/tone-1.onnx"
+        }
+      ]
+    },
+    "codeedit-intent": {
+      "role": "code",
+      "type": "classifier",
+      "description": "Maps an edit request to edit operations (enemies, grass, viewport, hud, footsteps...)",
+      "enabled": true,
+      "models": [
+        {
+          "id": "codeedit-intent-1",
+          "file": "models/codeedit-intent/codeedit-intent-1.onnx"
+        },
+        {
+          "id": "codeedit-intent-2",
+          "file": "models/codeedit-intent/codeedit-intent-2.onnx"
+        }
+      ]
+    },
+    "codeedit-plan": {
+      "role": "code",
+      "type": "seq2seq",
+      "description": "Optional: turns an instruction into a JSON edit plan",
+      "enabled": true,
+      "models": [
+        {
+          "id": "codeedit-plan-1",
+          "file": "models/codeedit-plan/codeedit-plan-1.onnx"
+        },
+        {
+          "id": "codeedit-plan-2",
+          "file": "models/codeedit-plan/codeedit-plan-2.onnx"
+        }
+      ]
+    },
+    "code-ref": {
+      "role": "code",
+      "type": "embedder",
+      "description": "Retrieval over code snippets / patterns / rigs / shaders",
+      "enabled": true,
+      "models": [
+        {
+          "id": "code-ref-1",
+          "file": "models/code-ref/code-ref-1.onnx"
+        },
+        {
+          "id": "code-ref-2",
+          "file": "models/code-ref/code-ref-2.onnx"
+        },
+        {
+          "id": "code-ref-3",
+          "file": "models/code-ref/code-ref-3.onnx"
+        }
+      ]
+    },
+    "script-runner": {
+      "role": "code",
+      "type": "seq2seq",
+      "description": "Generates small app-level scripts the router may run in a sandbox for synthetic answers",
+      "enabled": true,
+      "models": [
+        {
+          "id": "script-runner-1",
+          "file": "models/script-runner/script-runner-1.onnx"
+        },
+        {
+          "id": "script-runner-2",
+          "file": "models/script-runner/script-runner-2.onnx"
+        }
+      ]
+    },
+    "embed": {
+      "role": "retrieval",
+      "type": "embedder",
+      "description": "General sentence embedder used for ranking and dedupe",
+      "enabled": true,
+      "models": [
+        {
+          "id": "embed-1",
+          "file": "models/embed/embed-1.onnx"
+        },
+        {
+          "id": "embed-2",
+          "file": "models/embed/embed-2.onnx"
+        }
+      ]
+    },
+    "knowledge": {
+      "role": "information",
+      "type": "embedder",
+      "description": "Offline fact packs, retrieved like Wikipedia (corpus + vectors)",
+      "enabled": true,
+      "models": [
+        {
+          "id": "knowledge-1",
+          "file": "models/knowledge/knowledge-1.onnx"
+        },
+        {
+          "id": "knowledge-2",
+          "file": "models/knowledge/knowledge-2.onnx"
+        },
+        {
+          "id": "knowledge-3",
+          "file": "models/knowledge/knowledge-3.onnx"
+        },
+        {
+          "id": "knowledge-4",
+          "file": "models/knowledge/knowledge-4.onnx"
+        },
+        {
+          "id": "knowledge-5",
+          "file": "models/knowledge/knowledge-5.onnx"
+        }
+      ]
+    },
+    "qa": {
+      "role": "information",
+      "type": "seq2seq",
+      "description": "Reads retrieved passages and answers",
+      "enabled": true,
+      "models": [
+        {
+          "id": "qa-1",
+          "file": "models/qa/qa-1.onnx"
+        },
+        {
+          "id": "qa-2",
+          "file": "models/qa/qa-2.onnx"
+        }
+      ]
+    },
+    "query-expand": {
+      "role": "research",
+      "type": "seq2seq",
+      "description": "Search-term generation for a topic",
+      "enabled": true,
+      "models": [
+        {
+          "id": "query-expand-1",
+          "file": "models/query-expand/query-expand-1.onnx"
+        },
+        {
+          "id": "query-expand-2",
+          "file": "models/query-expand/query-expand-2.onnx"
+        }
+      ]
+    },
+    "list-terms": {
+      "role": "research",
+      "type": "seq2seq",
+      "description": "Idea/term generation for \"give me N things\" requests",
+      "enabled": true,
+      "models": [
+        {
+          "id": "list-terms-1",
+          "file": "models/list-terms/list-terms-1.onnx"
+        },
+        {
+          "id": "list-terms-2",
+          "file": "models/list-terms/list-terms-2.onnx"
+        }
+      ]
+    },
+    "image-query": {
+      "role": "media",
+      "type": "seq2seq",
+      "description": "Prompt -> subject/setting/search queries for reference images",
+      "enabled": true,
+      "models": [
+        {
+          "id": "image-query-1",
+          "file": "models/image-query/image-query-1.onnx"
+        }
+      ]
+    },
+    "slots": {
+      "role": "media",
+      "type": "tagger",
+      "description": "Token tagger for subject, setting, count, style, color",
+      "enabled": true,
+      "models": [
+        {
+          "id": "slots-1",
+          "file": "models/slots/slots-1.onnx"
+        }
+      ]
+    },
+    "rerank": {
+      "role": "retrieval",
+      "type": "reranker",
+      "description": "Cross-encoder to rerank search hits and image captions",
+      "enabled": true,
+      "models": [
+        {
+          "id": "rerank-1",
+          "file": "models/rerank/rerank-1.onnx"
+        }
+      ]
+    },
+    "lyrics-style": {
+      "role": "writing",
+      "type": "generator",
+      "description": "Lyric/flow generation conditioned on a style profile",
+      "enabled": true,
+      "models": [
+        {
+          "id": "lyrics-style-1",
+          "file": "models/lyrics-style/lyrics-style-1.onnx"
+        },
+        {
+          "id": "lyrics-style-2",
+          "file": "models/lyrics-style/lyrics-style-2.onnx"
+        }
+      ]
+    },
+    "voice-call": {
+      "role": "voice",
+      "type": "generator",
+      "description": "Short spoken-style replies for the phone-call feature",
+      "enabled": true,
+      "models": [
+        {
+          "id": "voice-call-1",
+          "file": "models/voice-call/voice-call-1.onnx"
+        }
+      ]
+    }
+  },
+  "$comment": "Omission ONNX manifest. Every purpose can hold MANY models (each <=25MB); all ready models of a purpose run together and their results are merged. Add files at the listed paths, or any models/<purpose>/<purpose>-N.onnx (N up to autoDiscover.maxN) and the app finds them (rescan every 90s). Per-model optional keys: type, tokenizer, labels, corpus, vectors, dim, maxLen, output, providers, preload. See models/README.md.",
+  "tokenizers": {}
+}
